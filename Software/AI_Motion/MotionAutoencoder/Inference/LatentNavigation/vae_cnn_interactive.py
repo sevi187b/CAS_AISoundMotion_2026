@@ -45,7 +45,7 @@ print(f"Using {device} device")
 # -------------------------------------------------------------------------------------------------
 
 # CAS AIforMotion Mocap Files
-mocap_file_path = "/data/mocap/"
+mocap_file_path = "../../Training/data/mocap/"
 mocap_file = "Surma_50hz_04.12.2026.fbx"
 #mocap_file = "Milena_50hz_04.12.2026.fbx"
 #mocap_file = "Fatih_50hz_04.12.2026.fbx"
