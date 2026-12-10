@@ -33,7 +33,7 @@ config = {
     "view_line_width": 2.0,
     "osc_ip": "127.0.0.1",
     "osc_port": 9007,
-    "recording_export_format": "npz", 
+    "recording_export_format": "fbx", 
     "recording_npz_topology_json": None
 }
 
@@ -306,8 +306,10 @@ class MotionGui(QtWidgets.QWidget):
         self.q_blend_frames_label.setText(str(int(val)))
 
     def _quat_to_euler(self, quat_data):
+        q = np.asarray(quat_data, dtype=np.float32)
+        q_xyzw = q[..., [1, 2, 3, 0]]          # synthesis outputs wxyz; quat_to_euler expects xyzw
         mocap_t = mocap.Mocap_Tools()
-        return mocap_t.quat_to_euler(quat_data, getattr(self.synthesis, "rot_sequence", [0, 1, 2]))
+        return mocap_t.quat_to_euler(q_xyzw, getattr(self.synthesis, "rot_sequence", [0, 1, 2]))
 
     def _build_recording_mocap_dict(self):
         mocap_data = {

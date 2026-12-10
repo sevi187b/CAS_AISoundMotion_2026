@@ -166,15 +166,15 @@ class FBX_Tools():
         self.reset()
         self.mocap_data = mocap_data
         
+        # Prepare the FBX SDK (must happen before the scene is configured)
+        self.sdkManager, self.scene = InitializeSdkObjects()
+        self.time = FbxTime()
+        
         # set framerate for scene
         FBX_Tools.setFrameRate(self.scene, mocap_data)
         
         # set system unit for scene
         FBX_Tools.setSystemUnit(self.scene, mocap_data)
-
-        # Prepare the FBX SDK
-        self.sdkManager, self.scene = InitializeSdkObjects()
-        self.time = FbxTime()
         
         # don't ask me why these values
         FbxAnimCurveDef.sDEFAULT_WEIGHT = 1.0
@@ -185,7 +185,6 @@ class FBX_Tools():
         for skel_mocap_data in self.mocap_data:
             fbx_skeleton = FBX_Tools.createSkeleton(self.scene, skel_mocap_data)
             self.fbx_skeletons.append(fbx_skeleton)
-        
 
         # Add skeletons in the Scene
         self.fbx_root_node = self.scene.GetRootNode()
@@ -200,7 +199,6 @@ class FBX_Tools():
         
         # export scene
         FBX_Tools.exportFBX(fileName, self.sdkManager, self.scene)
-    
             
     # Gather all skeleton root nodes
     # TODO: verify that this really works for any FBX file
