@@ -26,8 +26,8 @@ from vispy.scene import SceneCanvas, visuals
 OSC Settings
 """
 
-osc_receive_ip = "0.0.0.0"
-osc_receive_port = 9007
+osc_receive_ip = "172.20.10.2"
+osc_receive_port = 3333 
 
 """
 OSC Receiver
@@ -54,7 +54,11 @@ class OscReceiver:
         self.thread.join()
     
     def receive(self, addr, *args):
-        self.msg_queue.put((time.time(), addr, args))
+        # keep only numeric arguments; skip messages with no numbers (e.g. text/device IDs)
+        nums = tuple(float(a) for a in args if isinstance(a, (int, float)) and not isinstance(a, bool))
+        if not nums:
+            return
+        self.msg_queue.put((time.time(), addr, nums))
 
 """
 Motion Recorder
