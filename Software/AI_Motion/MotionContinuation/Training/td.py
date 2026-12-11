@@ -48,23 +48,49 @@ print(f"Using {device} device")
 # Mocap Settings
 # -------------------------------------------------------------------------------------------------
 
+mocap_file_path = "data/mocap"
+mocap_files = ["Surma_50hz_04.12.2026.fbx"]
+mocap_valid_time_ranges = [ [ [ 0.0, 247.51 ] ] ] # in seconds
+mocap_topology_files = [None] # only used for .npz files
+mocap_pos_scale = 1.0
+mocap_fps = 50
+
+"""
+mocap_file_path = "data/mocap"
+mocap_files = ["Milena_50hz_04.12.2026.fbx"]
+mocap_valid_time_ranges = [ [ [ 2.23, 111.48 ] ] ] # in seconds
+mocap_topology_files = [None] # only used for .npz files
+mocap_pos_scale = 1.0
+mocap_fps = 50
+"""
+
+"""
+mocap_file_path = "data/mocap"
+mocap_files = ["Fatih_50hz_04.12.2026.fbx"]
+mocap_valid_time_ranges = [ [ [ 0.0, 146.15 ] ] ] # in seconds
+mocap_topology_files = [None] # only used for .npz files
+mocap_pos_scale = 1.0
+mocap_fps = 50
+"""
+
+"""
+mocap_file_path = "data/mocap"
+mocap_files = ["Surma_50hz_04.12.2026.fbx", "Milena_50hz_04.12.2026.fbx", "Fatih_50hz_04.12.2026.fbx"]
+mocap_valid_time_ranges = [ [ [ 0.0, 247.51 ] ], [ [ 2.23, 111.48 ] ], [ [ 0.0, 146.15 ] ] ] # in seconds
+mocap_topology_files = [None, None, None] # only used for .npz files
+mocap_pos_scale = 1.0
+mocap_fps = 50
+"""
 
 """
 # Example: FBX
-mocap_file_path = "data/mocap/"
+mocap_file_path = "data/mocap"
 mocap_files = ["Muriel_Embodied_Machine.fbx"]
 mocap_valid_time_ranges = [ [ [ 3.0, 127.0 ] ] ] # in seconds
 mocap_topology_files = [None] # only used for .npz files
 mocap_pos_scale = 1.0
 mocap_fps = 50
 """
-
-mocap_file_path = "../../../../../CAS_AISoundMotion_Data_2026/Mocap/Offenburg/Solos/Qualisys_fbx_50fps/"
-mocap_files = ["Saskia_Bipolar_Final_50hz_07.12.2025.fbx"]
-mocap_valid_time_ranges = [ [ [ 21.0, 487.0 ] ] ] # in seconds
-mocap_topology_files = [None] # only used for .npz files
-mocap_pos_scale = 1.0
-mocap_fps = 50
 
 """
 # Example: NPZ
@@ -84,11 +110,11 @@ train_root_trajectory = False
 # Save Paths Settings
 # -------------------------------------------------------------------------------------------------
 
-save_path = "results/Saskia_Bipolar_Final_50hz_07.12.2025_fbx/"
+save_path = "results/Surma_2026_fbx_50hz/"
 save_weights_path = save_path + "weights/"
 save_history_path = save_path + "history/"
 save_anims_path = save_path + "anims/"
-save_anim_formats = ["gif", "npz"]
+save_anim_formats = ["gif", "fbx"]
 
 os.makedirs(save_weights_path, exist_ok=True)
 os.makedirs(save_history_path, exist_ok=True)

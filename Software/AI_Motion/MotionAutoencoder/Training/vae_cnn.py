@@ -48,6 +48,48 @@ print(f"Using {device} device")
 # Mocap Settings
 # -------------------------------------------------------------------------------------------------
 
+mocap_file_path = "data/mocap"
+mocap_files = ["Surma_50hz_04.12.2026.fbx"]
+mocap_valid_time_ranges = [ [ [ 0.0, 247.51 ] ] ] # in seconds
+mocap_topology_files = [None] # only used for .npz files
+mocap_pos_scale = 1.0
+mocap_fps = 50
+mocap_loss_weights_file = None
+train_root_trajectory = False
+
+"""
+mocap_file_path = "data/mocap"
+mocap_files = ["Milena_50hz_04.12.2026.fbx"]
+mocap_valid_time_ranges = [ [ [ 2.23, 111.48 ] ] ] # in seconds
+mocap_topology_files = [None] # only used for .npz files
+mocap_pos_scale = 1.0
+mocap_fps = 50
+mocap_loss_weights_file = None
+train_root_trajectory = False
+"""
+
+"""
+mocap_file_path = "data/mocap"
+mocap_files = ["Fatih_50hz_04.12.2026.fbx"]
+mocap_valid_time_ranges = [ [ [ 0.0, 146.15 ] ] ] # in seconds
+mocap_topology_files = [None] # only used for .npz files
+mocap_pos_scale = 1.0
+mocap_fps = 50
+mocap_loss_weights_file = None
+train_root_trajectory = False
+"""
+
+"""
+mocap_file_path = "data/mocap"
+mocap_files = ["Surma_50hz_04.12.2026.fbx", "Milena_50hz_04.12.2026.fbx", "Fatih_50hz_04.12.2026.fbx"]
+mocap_valid_time_ranges = [ [ [ 0.0, 247.51 ] ], [ [ 2.23, 111.48 ] ], [ [ 0.0, 146.15 ] ] ] # in seconds
+mocap_topology_files = [None, None, None] # only used for .npz files
+mocap_pos_scale = 1.0
+mocap_fps = 50
+mocap_loss_weights_file = None
+train_root_trajectory = False
+"""
+
 """
 # Example: FBX
 mocap_file_path = "data/mocap/"
@@ -60,6 +102,7 @@ mocap_loss_weights_file = None
 train_root_trajectory = False
 """
 
+"""
 # Example: NPZ
 mocap_file_path = "data/mocap/"
 mocap_files = ["Muriel_Fluidity_FullBody.npz", "Muriel_Particles_FullBody.npz", "Muriel_Staccato_FullBody.npz"]
@@ -69,12 +112,13 @@ mocap_pos_scale = 100.0
 mocap_fps = 25
 mocap_loss_weights_file = "data/configs/Mediapipe_joint_loss_weights.json"
 train_root_trajectory = False
+"""
 
 # -------------------------------------------------------------------------------------------------
 # Save Paths Settings
 # -------------------------------------------------------------------------------------------------
 
-save_path = "results/Muriel_Blumen_RO_npz_ld16/"
+save_path = "results/Surma_2026_fbx_50hz/"
 save_weights_path = os.path.join(save_path, "weights/")
 save_history_path = os.path.join(save_path, "history/")
 save_anims_path = os.path.join(save_path, "anims/")

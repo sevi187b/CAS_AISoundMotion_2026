@@ -19,43 +19,28 @@ import motion_gui
 Setup Motion Player
 """
 
+# CAS AIforMotion Mocap Files
+
+motion_player.config["file_name"] = "data/mocap/Surma_50hz_04.12.2026.fbx"
+#motion_player.config["file_name"] = "data/mocap/Milena_50hz_04.12.2026.fbx"
+#motion_player.config["file_name"] = "data/mocap/Fatih_50hz_04.12.2026.fbx"
+motion_player.config["fps"] = 50
+motion_player.config["topology_file_name"] = None
+
 """
+# Example FBX
 motion_player.config["file_name"] = "data/mocap/Muriel_Take4_Blumen_Baile.fbx"
 motion_player.config["fps"] = 50
+motion_player.config["topology_file_name"] = None
 """
 
-motion_player.config["file_name"] = "data/mocap/Saskia_Waldspaziergang_Final_50hz_07.12.2025.fbx"
-motion_player.config["fps"] = 50
-
 """
+# Example NPZ
 motion_player.config["file_name"] = "data/mocap/Muriel_Take4_Blumen_Baile.npz" 
 motion_player.config["fps"] = 50
 motion_player.config["topology_file_name"] = "data/configs/Mediapipe_config.json"
 """
 
-"""
-motion_player.config = { 
-    "file_name": "../../../../CAS_AISoundMotion_Data_2026/Mocap/Stocos/Duets/XSens_npz_60fps/Jason_Muriel_Take1.npz",
-    "topology_file_name": "data/configs/XSensLive_config.json",
-    "fps": 60
-    }
-"""
-
-"""
-motion_player.config = { 
-    "file_name": "../../../../CAS_AISoundMotion_Data_2026/Mocap/Motionbank/Solos/Mediapipe_npz_25fps/MadelineHarms_Improvisation.npz",
-    "topology_file_name": "data/configs/Mediapipe_config.json",
-    "fps": 25
-    }
-"""
-
-"""
-motion_player.config = { 
-    "file_name": "../../../../CAS_AISoundMotion_Data_2026/Mocap/Stocos/Duets/Yolo_npz_50fps/Jason_Muriel_Take1.npz",
-    "topology_file_name": "data/configs/Human36M_config.json",
-    "fps": 50
-    }
-"""
 
 player = motion_player.MotionPlayer(motion_player.config)
 
